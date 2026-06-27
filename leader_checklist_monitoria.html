@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leader · Checklist de Monitoria</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #080c14;
+  color: #c8d8f0;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: #060a10;
+  border-bottom: 1px solid #1a2840;
+  display: flex; align-items: center;
+  gap: 0; padding: 0 28px; overflow-x: auto;
+}
+nav a {
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.1em;
+  color: #2a4a6a; text-decoration: none;
+  padding: 13px 12px; border-bottom: 2px solid transparent;
+  white-space: nowrap; transition: color 0.15s, border-color 0.15s;
+}
+nav a:hover { color: #7dd3fc; border-bottom-color: #7dd3fc; }
+.nav-brand {
+  font-size: 11px; font-weight: 800; color: #7dd3fc;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-right: 16px; padding: 13px 0;
+  border-bottom: none !important; white-space: nowrap; flex-shrink: 0;
+}
+
+/* ── LAYOUT ── */
+.section {
+  padding: 52px 44px;
+  border-bottom: 1px solid #0e1a28;
+  max-width: 760px; margin: 0 auto;
+}
+.section-label {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.25em;
+  text-transform: uppercase; color: #1e3a5a; margin-bottom: 6px;
+}
+.section-title {
+  font-size: 24px; font-weight: 800; color: #e8f2ff;
+  text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 20px;
+  line-height: 1.1;
+}
+.divider { height: 1px; background: #0e1a28; margin: 24px 0; }
+
+/* ── COVER ── */
+.cover {
+  padding: 72px 44px 52px; max-width: 760px; margin: 0 auto;
+  border-bottom: 1px solid #0e1a28;
+}
+.cover-eyebrow {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.25em;
+  text-transform: uppercase; color: #1e3a5a; margin-bottom: 14px;
+}
+.cover-title {
+  font-size: 32px; font-weight: 800; color: #e8f2ff;
+  letter-spacing: 0.04em; line-height: 1.1; margin-bottom: 10px;
+}
+.cover-title span { color: #7dd3fc; }
+.cover-sub { font-size: 13px; color: #3a5a7a; line-height: 1.6; margin-bottom: 28px; }
+.cover-meta { display: flex; gap: 24px; flex-wrap: wrap; }
+.cover-meta-item { }
+.cover-meta-v { font-size: 20px; font-weight: 800; color: #7dd3fc; }
+.cover-meta-l { font-size: 9px; color: #1e3a5a; text-transform: uppercase; letter-spacing: 0.12em; margin-top: 2px; }
+
+/* ── INTRO BLOCK ── */
+.intro-block {
+  background: #0c1422; border-left: 3px solid #7dd3fc;
+  border-radius: 0 8px 8px 0; padding: 16px 20px; margin-bottom: 28px;
+}
+.intro-block p { font-size: 12px; color: #8aaccc; line-height: 1.7; margin-bottom: 10px; }
+.intro-block p:last-child { margin-bottom: 0; }
+.intro-block strong { color: #b8d4f0; }
+
+/* ── PROGRESS BAR ── */
+.progress-bar-wrap {
+  position: sticky; top: 41px; z-index: 90;
+  background: #06090f; border-bottom: 1px solid #0e1a28;
+  padding: 8px 44px; max-width: 100%;
+  display: flex; align-items: center; gap: 14px;
+}
+.progress-label { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #1e3a5a; white-space: nowrap; }
+.progress-track { flex: 1; height: 4px; background: #0e1a28; border-radius: 2px; }
+.progress-fill { height: 100%; background: #7dd3fc; border-radius: 2px; transition: width 0.3s; width: 0%; }
+.progress-count { font-size: 10px; font-weight: 800; color: #7dd3fc; white-space: nowrap; min-width: 50px; text-align: right; }
+.reset-btn {
+  font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+  color: #1e3a5a; background: none; border: 1px solid #1a2840; border-radius: 4px;
+  padding: 4px 10px; cursor: pointer; transition: all 0.15s;
+}
+.reset-btn:hover { color: #7dd3fc; border-color: #7dd3fc; }
+
+/* ── CHECKLIST ITEMS ── */
+.check-group { margin-bottom: 20px; }
+.check-group-label {
+  font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em;
+  color: #2a4a6a; padding-bottom: 6px; border-bottom: 1px solid #111e30; margin-bottom: 10px;
+}
+.check-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 9px 12px; border-radius: 6px; margin-bottom: 4px;
+  background: #0c1220; border: 1px solid #1a2840;
+  cursor: pointer; transition: all 0.15s; user-select: none;
+}
+.check-item:hover { border-color: #2a4a6a; background: #0e1630; }
+.check-item.checked {
+  background: #08140e; border-color: #1a3a20;
+}
+.check-item.checked .check-text { color: #3a6a4a; text-decoration: line-through; text-decoration-color: #2a4a3a; }
+.check-box {
+  width: 16px; height: 16px; border-radius: 4px;
+  border: 1.5px solid #2a4a6a; flex-shrink: 0; margin-top: 1px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.check-item.checked .check-box {
+  background: #4ade80; border-color: #4ade80;
+}
+.check-tick { font-size: 9px; color: #080c14; font-weight: 900; display: none; }
+.check-item.checked .check-tick { display: block; }
+.check-text { font-size: 11px; color: #5a8aaa; line-height: 1.6; }
+.check-note {
+  font-size: 10px; color: #1e3a5a; font-style: italic; margin-top: 16px;
+  padding: 8px 12px; background: #090d18; border: 1px dashed #1a2840; border-radius: 6px;
+}
+.check-note strong { color: #3a5a7a; font-style: normal; }
+
+/* ── ALERT ITEMS (compliance) ── */
+.alert-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 9px 12px; border-radius: 6px; margin-bottom: 4px;
+  background: #160808; border: 1px solid #3a1414; cursor: pointer;
+  transition: all 0.15s; user-select: none;
+}
+.alert-item:hover { border-color: #5a2020; }
+.alert-item.checked { background: #08140e; border-color: #1a3a20; }
+.alert-item.checked .check-text { color: #3a6a4a; text-decoration: line-through; text-decoration-color: #2a4a3a; }
+.alert-item .check-box { border-color: #f87171; }
+.alert-item.checked .check-box { background: #4ade80; border-color: #4ade80; }
+.alert-item .check-text { color: #7a4a4a; }
+
+/* ── CHANNEL TABS ── */
+.ch-tab-bar { display: flex; border: 1px solid #1a2840; border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+.ch-tab { flex: 1; padding: 9px 12px; text-align: center; font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; color: #1e3a5a; background: #090d18; cursor: pointer; border: none; border-right: 1px solid #1a2840; transition: all 0.15s; }
+.ch-tab:last-child { border-right: none; }
+.ch-tab.active { background: #0e1e34; color: #7dd3fc; }
+.ch-panel { display: none; }
+.ch-panel.active { display: block; }
+
+/* ── CLASSIFICATION ── */
+.classif-section {
+  margin-top: 24px; background: #0c1220; border: 1px solid #1e2e48;
+  border-radius: 10px; padding: 16px;
+}
+.classif-label { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.15em; color: #2a4a6a; margin-bottom: 12px; }
+.classif-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+.classif-btn {
+  padding: 12px; border-radius: 7px; border: none; cursor: pointer;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+  transition: all 0.15s; opacity: 0.5;
+}
+.classif-btn:hover { opacity: 0.8; }
+.classif-btn.selected { opacity: 1; }
+.btn-verde { background: #08160e; color: #4ade80; border: 2px solid #1a3a20; }
+.btn-verde.selected { background: #10280e; border-color: #4ade80; }
+.btn-amarelo { background: #160e04; color: #f59e0b; border: 2px solid #3a2a10; }
+.btn-amarelo.selected { background: #281804; border-color: #f59e0b; }
+.btn-vermelho { background: #160808; color: #f87171; border: 2px solid #3a1414; }
+.btn-vermelho.selected { background: #281010; border-color: #f87171; }
+.classif-desc { margin-top: 10px; font-size: 10px; color: #3a5a7a; line-height: 1.6; display: none; padding: 10px 12px; border-radius: 6px; }
+.classif-desc.active { display: block; }
+.desc-verde { background: #08140e; color: #2a6a3a; }
+.desc-amarelo { background: #100a04; color: #6a4a1a; }
+.desc-vermelho { background: #100808; color: #6a2a2a; }
+
+/* ── FLOW ── */
+.flow-step {
+  display: flex; gap: 16px; align-items: flex-start; margin-bottom: 4px;
+}
+.flow-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: #0e1a2a; border: 1.5px solid #1e3a5a;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 800; color: #7dd3fc; flex-shrink: 0; margin-top: 2px;
+}
+.flow-content { flex: 1; }
+.flow-title { font-size: 12px; font-weight: 800; color: #b8d4f0; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px; }
+.flow-text { font-size: 11px; color: #4a7aaa; line-height: 1.6; }
+.flow-connector { display: flex; flex-direction: column; align-items: flex-start; padding: 4px 0 4px 13px; }
+.flow-line { width: 1px; height: 16px; background: #1a2840; }
+.flow-arrow { color: #1a3050; font-size: 10px; }
+
+.priority-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.priority-card { border-radius: 7px; padding: 12px; }
+.prio-a { background: #160808; border: 1px solid #3a1414; }
+.prio-b { background: #160e04; border: 1px solid #3a2a10; }
+.prio-c { background: #0c1220; border: 1px solid #1e2e48; }
+.prio-label { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.prio-a .prio-label { color: #f87171; }
+.prio-b .prio-label { color: #f59e0b; }
+.prio-c .prio-label { color: #7dd3fc; }
+.prio-items { font-size: 10px; line-height: 1.6; }
+.prio-a .prio-items { color: #7a4a4a; }
+.prio-b .prio-items { color: #6a4a1a; }
+.prio-c .prio-items { color: #4a7aaa; }
+
+.remontoria-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.rem-card { border-radius: 7px; padding: 12px; }
+.rem-v { background: #08140e; border: 1px solid #1a3a20; }
+.rem-a { background: #100a04; border: 1px solid #3a2a10; }
+.rem-r { background: #100808; border: 1px solid #3a1414; }
+.rem-label { font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+.rem-v .rem-label { color: #4ade80; }
+.rem-a .rem-label { color: #f59e0b; }
+.rem-r .rem-label { color: #f87171; }
+.rem-text { font-size: 10px; line-height: 1.5; }
+.rem-v .rem-text { color: #2a6a3a; }
+.rem-a .rem-text { color: #6a4a1a; }
+.rem-r .rem-text { color: #6a2a2a; }
+
+.doc-footer { text-align: center; padding: 36px; font-size: 9px; color: #1a2840; letter-spacing: 0.15em; text-transform: uppercase; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-brand">Leader · Monitoria</span>
+  <a href="#bloco0">Pré-Monitoria</a>
+  <a href="#bloco1">Hook</a>
+  <a href="#bloco2">PACTO</a>
+  <a href="#bloco3">SPIN</a>
+  <a href="#bloco4">Desafio</a>
+  <a href="#bloco5">Definição</a>
+  <a href="#bloco6">PESO</a>
+  <a href="#bloco7">Compliance</a>
+  <a href="#bloco8">Canais</a>
+  <a href="#bloco9">Registro</a>
+  <a href="#classificacao">Classificação</a>
+  <a href="#fluxo">Fluxo</a>
+</nav>
+
+<!-- PROGRESS -->
+<div class="progress-bar-wrap">
+  <span class="progress-label">Progresso</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-count" id="progressCount">0 / 0</span>
+  <button class="reset-btn" onclick="resetAll()">Reiniciar</button>
+</div>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eyebrow">Leader Empresarial · Inside Recovery B2B · Monitoria</div>
+  <div class="cover-title">Checklist de <span>Monitoria</span></div>
+  <div class="cover-sub">Instrumento de avaliação padronizada para monitorias de ligação, WhatsApp e e-mail. Baseado no framework Inside Recovery B2B — PACTO · 3 Ds · PESO.</div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><div class="cover-meta-v">9</div><div class="cover-meta-l">Blocos de avaliação</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-v">3</div><div class="cover-meta-l">Canais</div></div>
+    <div class="cover-meta-item"><div class="cover-meta-v">3</div><div class="cover-meta-l">Classificações</div></div>
+  </div>
+</div>
+
+
+<!-- BLOCO 0 -->
+<div class="section" id="bloco0">
+  <div class="section-label">Bloco 00</div>
+  <div class="section-title">Pré-Monitoria</div>
+  <div class="intro-block">
+    <p>Este bloco é obrigatório e anterior a qualquer escuta ou leitura. A monitoria começa com a leitura do caso — nunca com o arquivo de áudio ou a conversa.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">Leitura de caso — executar antes de abrir a interação</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Aging identificado: Parceiro (&lt;90d), Risco (90-180d) ou Prejuízo (&gt;180d)?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Qual era o objetivo daquele acionamento específico?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Há histórico de tratativas anteriores? O especialista tinha acesso a esse histórico?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Havia objeção registrada da interação anterior? O especialista entrou preparado para ela?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista conhecia a autonomia disponível (margens, prazos, formas de pagamento)?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> Se o especialista entrou sem ter estudado o caso, o problema começa aqui — e precisa ser apontado independentemente de como foi a conversa.</div>
+</div>
+
+
+<!-- BLOCO 1 -->
+<div class="section" id="bloco1">
+  <div class="section-label">Bloco 01</div>
+  <div class="section-title">Hook · Abertura</div>
+  <div class="intro-block">
+    <p>Os primeiros 5 segundos da ligação ou a primeira mensagem do WhatsApp/e-mail determinam se a conversa vai acontecer.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">Critérios de avaliação</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A abertura gerou interesse ou apenas anunciou a presença?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista se identificou de forma profissional e objetiva?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A abertura foi calibrada para o aging? (Parceiro: curioso e leve · Risco: direto e propositivo · Prejuízo: firme com urgência real)</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O hook abre uma janela de oportunidade — ou parece o início de uma cobrança?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">No WhatsApp e e-mail: o assunto/primeira linha cria curiosidade ou é genérico demais para gerar leitura?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> Hook fraco não é só estilo — é perda de caso. Se o devedor desengajou logo no início, o hook é a causa e precisa ser o foco do feedback.</div>
+</div>
+
+
+<!-- BLOCO 2 -->
+<div class="section" id="bloco2">
+  <div class="section-label">Bloco 02</div>
+  <div class="section-title">PACTO · Estado do Especialista</div>
+  <div class="intro-block">
+    <p>PACTO é preparação comportamental. Ela aparece na qualidade da presença durante o acionamento — não é declarada, é percebida.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">P · Paciência</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista manteve o ritmo mesmo sob tensão, silêncio prolongado ou resposta hostil?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Ficou ansioso e acelerou a conversa antes da hora?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">A · Análise</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Ficou evidente que ele leu o caso antes? Fez referências ao histórico, ao aging, ao perfil?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">C · Confiança</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A voz/texto transmitiu segurança e autoridade?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Hesitou ao ser questionado? Recuou facilmente na proposta sem explorar o argumento?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">T · Técnica</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Usou os métodos de forma reconhecível (3 Ds, PESO)? Ou foi no improviso?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">O · Otimismo</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Manteve postura orientada à solução mesmo com objeções duras?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Passou sinal de desgaste, irritação ou desânimo em algum momento?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> PACTO baixo em múltiplas monitorias do mesmo especialista indica problema de mentalidade, não de técnica. O tratamento é diferente — treinamento técnico não resolve problema de postura.</div>
+</div>
+
+
+<!-- BLOCO 3 -->
+<div class="section" id="bloco3">
+  <div class="section-label">Bloco 03</div>
+  <div class="section-title">Descoberta · SPIN</div>
+  <div class="intro-block">
+    <p>O SPIN não é um roteiro. É uma arte de fazer perguntas que revelam o cenário antes de apresentar qualquer solução. Avalie a fluência, não a sequência.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">S · Situação</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista entendeu onde o devedor está hoje? Perguntou antes de presumir?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">P · Problema</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Conseguiu identificar o problema real, não só o sintoma? (Não é "falta de dinheiro" — é de onde vem a restrição e qual é a natureza dela)</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">I · Implicação</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Conectou o problema ao impacto que ele gera no negócio do devedor?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A implicação de não resolver apareceu na conversa — de forma natural, sem ameaça?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">N · Necessidade</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Criou o ambiente para o próprio devedor nomear o que precisa?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Ou o especialista apresentou a solução sem construir esse caminho de descoberta?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> Especialista que pula o SPIN e vai direto para a proposta está vendendo antes de entender. A proposta que surgir será genérica e fácil de rejeitar.</div>
+</div>
+
+
+<!-- BLOCO 4 -->
+<div class="section" id="bloco4">
+  <div class="section-label">Bloco 04</div>
+  <div class="section-title">Desafio · Pain Point</div>
+  <div class="intro-block">
+    <p>O desafio é o momento em que o especialista traz à superfície a dor real. Não é agressivo — é revelador. É o que transforma uma conversa em negociação.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">Identificação e calibração</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista identificou o pain point do caso específico, ou usou um genérico que não chegou ao devedor?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Conseguiu articular a implicação de não resolver — como consequência natural, não como ameaça?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O devedor reagiu ao pain point? (Silêncio, mudança de tom, "é verdade que..." — são sinais de que chegou)</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">Calibração por aging</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Parceiro: o pain point foi o risco de perder a janela favorável e o crédito no momento em que mais vai precisar?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Risco: o pain point foi os encargos crescentes e o crédito se comprimindo mês a mês?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Prejuízo: o pain point foi a saúde do CNPJ e a janela real fechando?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> Pain point sem reação do devedor significa que não chegou ao real. O especialista achou a superfície, não a raiz. O feedback deve focar em aprofundar a descoberta antes de avançar para o desafio.</div>
+</div>
+
+
+<!-- BLOCO 5 -->
+<div class="section" id="bloco5">
+  <div class="section-label">Bloco 05</div>
+  <div class="section-title">Definição · Oportunidade</div>
+  <div class="intro-block">
+    <p>Aqui a solução é apresentada. A questão central: foi apresentada como oportunidade — ou como cobrança disfarçada?</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">Construção da proposta</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A proposta foi construída com base no que foi descoberto no SPIN? Ou foi uma proposta padrão independente do que o devedor disse?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Ficou claro para o devedor que a proposta foi feita para a realidade dele?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A urgência foi comunicada sem ameaça? (Janela com prazo, condição disponível agora — nunca "vai piorar se não pagar")</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A proposta tinha clareza objetiva? (Valor, prazo, forma — ou ficou vago e aberto demais?)</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista fechou com uma pergunta de avanço ou deixou a conversa em aberto sem próximo passo definido?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> Proposta genérica depois de SPIN bem feito é desperdício de todo o trabalho anterior. O SPIN existe para personalizar a Definição — se a proposta poderia ter sido enviada para qualquer devedor, o SPIN não foi aproveitado.</div>
+</div>
+
+
+<!-- BLOCO 6 -->
+<div class="section" id="bloco6">
+  <div class="section-label">Bloco 06</div>
+  <div class="section-title">PESO · Execução Transversal</div>
+  <div class="intro-block">
+    <p>O PESO corre ao longo de toda a interação. Não é um momento — é a postura. Avalie se esteve presente do começo ao fim.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">P · Perguntar</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista perguntou mais do que afirmou? A conversa foi exploratória ou foi um monólogo?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">E · Escutar</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Houve pausa real para ouvir a resposta antes de continuar? Ou foi sobreposto, apressado, seguindo roteiro interno?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista demonstrou que ouviu — referenciou o que o devedor disse nas respostas seguintes?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">S · Sugerir</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">As sugestões partiram do que foi ouvido? Ou chegaram independentemente da resposta do devedor?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">O · Oportunizar</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A janela foi apresentada de forma que o devedor entendeu o benefício de agir agora?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Sem pressão, sem ameaça — só oportunidade com prazo real?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> Especialista com PESO desequilibrado — muito Sugerir, pouco Escutar — vai fechar menos e não vai entender por quê. O sintoma é proposta recusada depois de conversa que "pareceu boa".</div>
+</div>
+
+
+<!-- BLOCO 7 -->
+<div class="section" id="bloco7">
+  <div class="section-label">Bloco 07</div>
+  <div class="section-title">Linguagem e Compliance</div>
+  <div class="intro-block">
+    <p>Este bloco é binário — passa ou não passa. Uma infração aqui tem peso maior do que qualquer outro ponto desta ficha.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">Linguagem proibida — verificar ausência de cada item</div>
+    <div class="alert-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">"Cobrança", "cobrar", "cobramos" — ausente na interação?</span></div>
+    <div class="alert-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">"Títulos vencidos", "dívida", "inadimplente" — ausente?</span></div>
+    <div class="alert-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">"Protesto em cartório", "negativação", "SPC", "Serasa" — ausente?</span></div>
+    <div class="alert-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">"Desconto" — ausente? (A condição pode existir — a palavra não)</span></div>
+    <div class="alert-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Qualquer menção a ação jurídica sem autorização documentada na ficha — ausente?</span></div>
+    <div class="alert-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Tom de pressão, ameaça velada, acidez ou rispidez — ausente?</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">LGPD e operacional</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O acionamento foi feito em horário permitido?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O canal utilizado estava autorizado para aquele caso?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista confirmou estar falando com a pessoa certa antes de discutir o caso?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção crítica:</strong> Uma infração de linguagem em ligação gravada é evidência concreta de risco para o cliente contratante. Deve ser reportada imediatamente à gestão — não aguardar o relatório semanal.</div>
+</div>
+
+
+<!-- BLOCO 8 -->
+<div class="section" id="bloco8">
+  <div class="section-label">Bloco 08</div>
+  <div class="section-title">Calibração por Canal</div>
+  <div class="intro-block">
+    <p>Cada canal tem nuances próprias de avaliação. Selecione o canal monitorado.</p>
+  </div>
+
+  <div class="ch-tab-bar">
+    <button class="ch-tab active" id="chtab-lig" onclick="switchCh('lig')">📞 Ligação</button>
+    <button class="ch-tab" id="chtab-wpp" onclick="switchCh('wpp')">💬 WhatsApp</button>
+    <button class="ch-tab" id="chtab-email" onclick="switchCh('email')">📧 E-mail</button>
+  </div>
+
+  <div class="ch-panel active" id="chpanel-lig">
+    <div class="check-group">
+      <div class="check-group-label">Ligação · critérios específicos</div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Qualidade de voz: tom adequado ao aging, ritmo controlado, pausas de escuta presentes?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Gerenciamento de objeção em tempo real: o especialista não travou nem entrou em loop?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Fechamento claro: ficou definido o próximo passo para ambas as partes ao encerrar a ligação?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Em caso de ausência/caixa postal: a mensagem deixada foi um hook, não um comunicado?</span></div>
+    </div>
+  </div>
+
+  <div class="ch-panel" id="chpanel-wpp">
+    <div class="check-group">
+      <div class="check-group-label">WhatsApp · critérios específicos</div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A primeira mensagem cria abertura genuína ou parece automática/disparada?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O especialista esperou resposta antes de continuar — ou bombardeou mensagens em sequência?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Quando não houve resposta, o segundo contato usou um hook diferente — ou repetiu a mesma abordagem?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A conversa tem ritmo consultivo — ou parece notificação automática de cobrança?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O encerramento da conversa deixou o próximo passo claro para o devedor?</span></div>
+    </div>
+  </div>
+
+  <div class="ch-panel" id="chpanel-email">
+    <div class="check-group">
+      <div class="check-group-label">E-mail · critérios específicos</div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O assunto é um hook real? ("Proposta aberta · [Empresa]") — ou genérico demais para gerar abertura?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O corpo do e-mail é objetivo? (Máximo 3-4 parágrafos curtos — não um relatório)</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Há uma CTA clara ao final — o devedor sabe exatamente o que fazer?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O tom está adequado ao aging do caso — não é genérico para todos os perfis?</span></div>
+      <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">A assinatura identifica o especialista e o contato direto?</span></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- BLOCO 9 -->
+<div class="section" id="bloco9">
+  <div class="section-label">Bloco 09</div>
+  <div class="section-title">Registro de Ocorrência</div>
+  <div class="intro-block">
+    <p>Após avaliar a interação, cheque o registro que o especialista deixou na ficha. A ocorrência é parte do trabalho — não é burocracia.</p>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">Completude do registro</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O registro descreve o que aconteceu com clareza suficiente para um colega entender sem ouvir a ligação ou ler a conversa?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Quem falou, cargo e canal estão documentados?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O próximo passo está definido com clareza — não "aguardar retorno", mas o que vai acontecer e quando?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">Se houve proposta: valor, prazo e formato estão registrados — mesmo que não fechado?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">O registro é compatível com o que a monitoria ouviu/leu? (Inconsistência é uma ocorrência à parte)</span></div>
+  </div>
+  <div class="check-group">
+    <div class="check-group-label">As 5 vias — o registro serve a todos?</div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">1ª via: o cliente/credor contratante conseguiria entender o status do caso?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">2ª via: um colega conseguiria atender um retorno sem precisar perguntar o que aconteceu?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">3ª via: a gestão consegue acompanhar e tomar decisões com base nesse registro?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">4ª via: o setor de relacionamento tem o histórico da conta preservado?</span></div>
+    <div class="check-item" onclick="toggle(this)"><div class="check-box"><span class="check-tick">✓</span></div><span class="check-text">5ª via: o próprio especialista, em um próximo acionamento, sabe exatamente onde parou?</span></div>
+  </div>
+  <div class="check-note"><strong>Atenção:</strong> Ausência de ocorrência é falta gravíssima — independente da qualidade da interação. Uma excelente ligação sem registro é uma ligação perdida para a operação.</div>
+</div>
+
+
+<!-- CLASSIFICAÇÃO -->
+<div class="section" id="classificacao">
+  <div class="section-label">Encerramento</div>
+  <div class="section-title">Classificação Final</div>
+  <div class="intro-block">
+    <p>Com todos os blocos avaliados, classifique o acionamento. A classificação orienta o encaminhamento à gestão e o fluxo de remonitoria.</p>
+  </div>
+
+  <div class="classif-section">
+    <div class="classif-label">Selecione a classificação deste acionamento</div>
+    <div class="classif-grid">
+      <button class="classif-btn btn-verde" id="btn-v" onclick="classify('v')">✓ Verde</button>
+      <button class="classif-btn btn-amarelo" id="btn-a" onclick="classify('a')">△ Amarelo</button>
+      <button class="classif-btn btn-vermelho" id="btn-r" onclick="classify('r')">✕ Vermelho</button>
+    </div>
+    <div class="classif-desc desc-verde" id="desc-v">Metodologia aplicada corretamente, linguagem adequada, registro completo. Candidato ao repositório de casos exemplares. Encaminhar à gestão como referência positiva.</div>
+    <div class="classif-desc desc-amarelo" id="desc-a">Pontos de melhoria identificados, sem infração grave. Feedback direcionado à gestão com o ponto específico a trabalhar. Remonitoria em 7-10 dias no mesmo ponto identificado.</div>
+    <div class="classif-desc desc-vermelho" id="desc-r">Infração de linguagem, ausência de metodologia sistêmica, registro inconsistente com o ocorrido, ou comportamento de risco ao cliente. Reportar imediatamente à gestão — não aguardar relatório semanal.</div>
+  </div>
+</div>
+
+
+<!-- FLUXO -->
+<div class="section" id="fluxo">
+  <div class="section-label">Processo</div>
+  <div class="section-title">Fluxo de Monitoria e Remonitoria</div>
+
+  <div class="intro-block">
+    <p>A monitoria só transforma a operação quando tem ciclo fechado. Identificar o problema e encaminhar sem acompanhamento é monitorar para registrar — não para evoluir.</p>
+  </div>
+
+  <!-- Seleção de casos -->
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#2a4a6a;margin-bottom:10px;">Etapa 1 · Seleção de casos a monitorar</div>
+  <div class="priority-grid" style="margin-bottom:24px;">
+    <div class="priority-card prio-a">
+      <div class="prio-label">Prioridade A · Sempre</div>
+      <div class="prio-items">Casos com reclamação registrada<br>Quebras de acordo<br>Especialistas em reenquadramento<br>Especialistas novos (primeiros 60 dias)<br>Casos com +3 repactuações</div>
+    </div>
+    <div class="priority-card prio-b">
+      <div class="prio-label">Prioridade B · Amostragem</div>
+      <div class="prio-items">2 interações por especialista por semana<br>Variando canal: 1 ligação + 1 WhatsApp ou e-mail<br>Priorizar agings Risco e Prejuízo</div>
+    </div>
+    <div class="priority-card prio-c">
+      <div class="prio-label">Prioridade C · Solicitação</div>
+      <div class="prio-items">Caso específico solicitado pela gestão ou supervisor<br>Atender em até 24h da solicitação</div>
+    </div>
+  </div>
+
+  <!-- Fluxo principal -->
+  <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#2a4a6a;margin-bottom:14px;">Etapa 2 a 6 · Ciclo completo</div>
+
+  <div class="flow-step">
+    <div class="flow-num">2</div>
+    <div class="flow-content">
+      <div class="flow-title">Execução da monitoria</div>
+      <div class="flow-text">Bloco 0 primeiro — sempre. Leitura do caso antes de abrir a interação. Usar o checklist completo com evidência para cada apontamento: trecho da ligação, linha do WhatsApp ou parágrafo do e-mail. Nunca apontar sem fundamentar.</div>
+    </div>
+  </div>
+  <div class="flow-connector"><div class="flow-line"></div><div class="flow-arrow">▼</div></div>
+
+  <div class="flow-step">
+    <div class="flow-num">3</div>
+    <div class="flow-content">
+      <div class="flow-title">Encaminhamento à gestão · em até 24h</div>
+      <div class="flow-text">Relatório individual ao supervisor com: o que foi avaliado · classificação (Verde/Amarelo/Vermelho) · pontos positivos (sempre incluir) · um ponto de melhoria principal — não uma lista · trecho de evidência · recomendação de abordagem no feedback.</div>
+    </div>
+  </div>
+  <div class="flow-connector"><div class="flow-line"></div><div class="flow-arrow">▼</div></div>
+
+  <div class="flow-step">
+    <div class="flow-num">4</div>
+    <div class="flow-content">
+      <div class="flow-title">Feedback pela gestão · em até 48h</div>
+      <div class="flow-text">O supervisor aplica o feedback com o especialista. Formato: o que foi bem → ponto de melhoria com evidência → o que se espera ver diferente → combinado do que será remonitoriado. O supervisor registra que o feedback foi aplicado e qual foi a resposta do especialista — esse registro volta para a monitoria.</div>
+    </div>
+  </div>
+  <div class="flow-connector"><div class="flow-line"></div><div class="flow-arrow">▼</div></div>
+
+  <div class="flow-step">
+    <div class="flow-num">5</div>
+    <div class="flow-content">
+      <div class="flow-title">Remonitoria · 7 a 10 dias após o feedback</div>
+      <div class="flow-text">A monitoria seleciona nova interação do mesmo especialista no mesmo ponto trabalhado. A avaliação responde a uma pergunta só: o ponto que foi trabalhado melhorou?</div>
+    </div>
+  </div>
+
+  <div class="remontoria-grid" style="margin:12px 0 24px 44px;">
+    <div class="rem-card rem-v">
+      <div class="rem-label">✓ Melhorou</div>
+      <div class="rem-text">Registrar evolução. Manter cadência normal de monitoria.</div>
+    </div>
+    <div class="rem-card rem-a">
+      <div class="rem-label">△ Manteve-se</div>
+      <div class="rem-text">Segundo feedback com maior especificidade. Identificar: problema de técnica (treinamento) ou de postura (caminho diferente).</div>
+    </div>
+    <div class="rem-card rem-r">
+      <div class="rem-label">✕ Piorou</div>
+      <div class="rem-text">Escalar para gestão sênior com histórico consolidado. A evidência documentada é o que sustenta qualquer decisão disciplinar.</div>
+    </div>
+  </div>
+
+  <div class="flow-connector"><div class="flow-line"></div><div class="flow-arrow">▼</div></div>
+
+  <div class="flow-step">
+    <div class="flow-num">6</div>
+    <div class="flow-content">
+      <div class="flow-title">Alimentação do repositório e da metodologia · semanal</div>
+      <div class="flow-text">Toda monitoria que identificar padrão relevante — objeção nova, contorno que não está funcionando, argumento que gerou resultado inesperado, acerto replicável — entra no log semanal de inputs metodológicos. Uma vez por semana, a equipe de monitoria consolida e apresenta à gestão: o que está funcionando nos contornos, o que precisa ser refinado, quais padrões novos estão aparecendo. Esse é o mecanismo que transforma monitoria em melhoria contínua.</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="doc-footer">Leader Empresarial · Checklist de Monitoria · Inside Recovery B2B · leaderempresarial.com.br</div>
+
+<script>
+// CHECKLIST LOGIC
+function toggle(el) {
+  el.classList.toggle('checked');
+  updateProgress();
+}
+
+function updateProgress() {
+  const all = document.querySelectorAll('.check-item, .alert-item');
+  const checked = document.querySelectorAll('.check-item.checked, .alert-item.checked');
+  const total = all.length;
+  const done = checked.length;
+  const pct = total > 0 ? (done / total) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressCount').textContent = done + ' / ' + total;
+}
+
+function resetAll() {
+  document.querySelectorAll('.check-item, .alert-item').forEach(el => el.classList.remove('checked'));
+  document.querySelectorAll('.classif-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelectorAll('.classif-desc').forEach(d => d.classList.remove('active'));
+  updateProgress();
+}
+
+// CHANNEL TABS
+function switchCh(ch) {
+  ['lig','wpp','email'].forEach(function(c) {
+    document.getElementById('chtab-'+c).classList.remove('active');
+    document.getElementById('chpanel-'+c).classList.remove('active');
+  });
+  document.getElementById('chtab-'+ch).classList.add('active');
+  document.getElementById('chpanel-'+ch).classList.add('active');
+}
+
+// CLASSIFICATION
+function classify(type) {
+  ['v','a','r'].forEach(function(t) {
+    document.getElementById('btn-'+t).classList.remove('selected');
+    document.getElementById('desc-'+t).classList.remove('active');
+  });
+  document.getElementById('btn-'+type).classList.add('selected');
+  document.getElementById('desc-'+type).classList.add('active');
+}
+
+// Init
+updateProgress();
+</script>
+</body>
+</html>
